@@ -5,7 +5,8 @@ The new website for Transform International (Canada), a static site built with
 (WCAG 2.2 AA), and every word, number, photo and donation link lives in plain
 data files so volunteers can update it without a developer.
 
-- **Editing content?** Read [EDITING.md](EDITING.md).
+- **Volunteers editing the site:** [EDITING-GUIDE.md](EDITING-GUIDE.md) (Pages CMS, step by step).
+- **Editing content files directly?** Read [EDITING.md](EDITING.md).
 - **Design rules** (colours, fonts, motion): [DESIGN.md](DESIGN.md).
 
 ## What's in this prototype
