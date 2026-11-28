@@ -53,7 +53,7 @@ sections:
       - icon: school
         title: 3 years of boarding school for 54 top-performing secondary students
       - icon: skills
-        title: 4 years university living stipend for 44 scholarship winners
+        title: 4 years university living stipend for 46 scholarship winners
       - icon: home
         title: 50 dilapidated houses being improved
     images:
@@ -73,7 +73,7 @@ sections:
       - At the center of our project is the selection of 18 of the brightest 9th graders from the poorest families for three years of boarding school at a cost of a mere $360 CAD a year.
       - They will be the first in their families to graduate high school, and they emerge with language and accounting skills as well as solid basics in math and science. They will have added knowledge and confidence to their determination.
       - "**What is achieved:** they find jobs in every sector of work and, virtually every month, they send money for food, schooling and home improvements to their moms and siblings."
-      - 30% of our students graduating from boarding school earn tuition scholarships to university, where we provide them a stipend of $90 a month for food, lodging and living. They graduate as nurses, teachers, accountants, lab technicians, engineers, agronomists and doctors.
+      - 30% of our students graduating from boarding school earn tuition scholarships to university, where we provide them a stipend of $100 a month for food, lodging and living. They graduate as nurses, teachers, accountants, lab technicians, engineers, agronomists and doctors.
       - Then they join their alumni association of over 200, which is dedicated to helping others as they have been helped.
     image:
       image: photos/rwanda/boarding-graduates.jpg
@@ -117,7 +117,7 @@ sections:
       - Nutritious porridge for 90 kids in our three nursery classrooms
       - Three meals a day for 54 in boarding school
       - Supplemental food for 65 kids from destitute families
-      - Meal stipends for 44 in university
+      - Meal stipends for 46 in university
     after:
       - Hundreds of kids get a meal every day they attend school, and it’s the best investment in the future we make.
     image:

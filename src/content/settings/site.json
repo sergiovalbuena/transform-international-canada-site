@@ -71,11 +71,11 @@
     },
     {
       "label": "Get involved",
-      "href": "/how-you-can-help/",
+      "href": "/donate/#other-ways",
       "children": [
         {
           "label": "Ways to help",
-          "href": "/how-you-can-help/"
+          "href": "/donate/#other-ways"
         },
         {
           "label": "Donate",
@@ -113,12 +113,5 @@
     "mission": "We help communities help themselves by providing tools, resources and skills development — always through local partners who know their communities best.",
     "taxReceipt": "Donations of more than $25 receive an official Canadian tax receipt."
   },
-  "comingSoon": [
-    {
-      "slug": "how-you-can-help",
-      "title": "How you can help",
-      "oldUrl": "https://transforminternational.ca/how-you-can-help/",
-      "description": "Give, leave a legacy, volunteer or fundraise with us."
-    }
-  ]
+  "comingSoon": []
 }

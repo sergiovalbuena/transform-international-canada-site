@@ -188,7 +188,7 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
   </section>
 
 
-  <section class="section band-green" aria-labelledby="other-title">
+  <section id="other-ways" class="section band-green" aria-labelledby="other-title">
     <div class="container-site">
       <h2 id="other-title" class="heading-md other-title">{page.otherHeading}</h2>
       <ul class="other-grid">
@@ -221,8 +221,11 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
           <Icon name="hands" size={30} />
           <h3>Volunteer or fundraise</h3>
           <p>{page.volunteer}</p>
-          <a href={`mailto:${site.contact.general}?subject=Getting%20involved`} class="link-arrow">
-            Email us about getting involved
+          <a href={`mailto:${site.contact.general}?subject=Volunteering`} class="link-arrow">
+            Email us about volunteering
+          </a>
+          <a href={`mailto:${site.contact.general}?subject=Fundraising`} class="link-arrow">
+            Email us about fundraising
           </a>
         </li>
       </ul>
@@ -519,7 +522,12 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
   .other-grid {
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  /* Two by two: the cards hold a few sentences each, too long for four columns. */
+  @media (min-width: 48rem) {
+    .other-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .other-grid li {
     display: grid;

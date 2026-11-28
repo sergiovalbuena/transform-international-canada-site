@@ -11,7 +11,7 @@
     "programsText": "Pick a program and give through its own secure Zeffy form, so your gift goes exactly where you choose.",
     "generalProgramsHeading": "These programs are supported through our general donation form",
     "otherHeading": "Other ways to give",
-    "volunteer": "Lend your skills, share a campaign on Facebook, or present our work to your Rotary Club."
+    "volunteer": "Volunteers are at the heart of TIC: lend technical or admin skills here in Canada, or support a program abroad. To fundraise, share a campaign on Facebook, present our work to your Rotary Club, or introduce friends and family looking for a way to make a difference."
   },
   "generalZeffyUrl": "https://www.zeffy.com/en-CA/donation-form/0a3bfb00-e853-4e7b-8bde-35eda07d5482",
   "generalZeffyEmbedUrl": "https://www.zeffy.com/en-CA/donation-form/0a3bfb00-e853-4e7b-8bde-35eda07d5482",
@@ -82,7 +82,7 @@
     },
     {
       "published": true,
-      "amount": 1100,
+      "amount": 1200,
       "title": "A university living stipend",
       "text": "Gives a living stipend to a scholarship winner in university.",
       "project": "rwanda-risings-progress",
@@ -101,7 +101,7 @@
   "zeffyNote": "We use Zeffy, a donation platform that is free for charities, so 100% of your gift goes to the work. At checkout Zeffy may invite you to leave them an optional tip; it is never required.",
   "zeffyShortNote": "Our donation platform, Zeffy, is free for charities, so 100% of your gift goes to the work.",
   "eTransfer": "Prefer e-Transfer? Send it to donations@transforminternational.ca and include your name and mailing address for your tax receipt.",
-  "legacy": "Planning a gift in your will, or naming us as the beneficiary of an RRSP, RRIF or TFSA? Our CEO, Carl Monk, would be glad to talk it through with you.",
+  "legacy": "Leave a gift in your will, or name Transform International (Canada) as a beneficiary of your RRSP, RRIF or TFSA — alongside your family if you wish. We recommend speaking with your estate lawyer or financial advisor, and our CEO, Carl Monk, would be glad to talk it through with you.",
   "securities": {
     "heading": "Gifts of stock and *securities*",
     "text": [

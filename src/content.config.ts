@@ -329,7 +329,7 @@ const site = defineCollection({
     /** Pages not yet rebuilt: each gets a friendly "coming soon" page. */
     comingSoon: z.array(
       z.object({ slug: z.string(), title: z.string(), oldUrl: z.url().optional(), description: z.string() }),
-    ),
+    ).default([]),
   }),
 });
 
