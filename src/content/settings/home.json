@@ -56,8 +56,7 @@
           "detail": "street-connected children in Rwanda, with daily meals and supplies",
           "project": "rwanda-risings-progress"
         }
-      ],
-      "note": "Rwanda Rising has worked alongside families in Nyamasheke District since 2009."
+      ]
     },
     "focus-areas": {
       "type": "focusAreas",
@@ -209,8 +208,8 @@
           "text": "A gift in your will, of stock, or from an RRSP, RRIF or TFSA can change lives for generations.",
           "icon": "gift",
           "link": {
-            "label": "Email Carl about legacy gifts",
-            "href": "mailto:carl.monk@transforminternational.ca?subject=Legacy%20gift"
+            "label": "Learn about legacy gifts",
+            "href": "/how-you-can-help/#legacy"
           }
         },
         {
@@ -218,8 +217,8 @@
           "text": "Technical or admin support here in Canada, or helping a program abroad — there’s room for your skills.",
           "icon": "hands",
           "link": {
-            "label": "Email us about volunteering",
-            "href": "mailto:nancy.gilbert@transforminternational.org?subject=Volunteering"
+            "label": "Volunteer with us",
+            "href": "/how-you-can-help/#volunteer"
           }
         },
         {
@@ -227,8 +226,8 @@
           "text": "Share a campaign on Facebook, present to your Rotary Club, or introduce friends who want to make a difference.",
           "icon": "megaphone",
           "link": {
-            "label": "Email us about fundraising",
-            "href": "mailto:nancy.gilbert@transforminternational.org?subject=Fundraising"
+            "label": "Fundraise for us",
+            "href": "/how-you-can-help/#fundraise"
           }
         }
       ]

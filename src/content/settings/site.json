@@ -71,11 +71,11 @@
     },
     {
       "label": "Get involved",
-      "href": "/donate/#other-ways",
+      "href": "/how-you-can-help/",
       "children": [
         {
           "label": "Ways to help",
-          "href": "/donate/#other-ways"
+          "href": "/how-you-can-help/"
         },
         {
           "label": "Donate",
@@ -95,7 +95,7 @@
   "contact": {
     "general": "nancy.gilbert@transforminternational.org",
     "donations": "donations@transforminternational.ca",
-    "legacy": "carl.monk@transforminternational.ca",
+    "legacy": "nancy.gilbert@transforminternational.org",
     "phone": "+1 778 676 4605",
     "address": "1915 Crescent Road, Victoria, BC V8S 2G9"
   },

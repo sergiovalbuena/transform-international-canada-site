@@ -15,7 +15,6 @@
     { "source": "/support-transform-with-your-purchases/", "destination": "/stories/", "statusCode": 301 },
     { "source": "/solar-in-malawi/", "destination": "/stories/", "statusCode": 301 },
     { "source": "/jalawe-maternity-centre/", "destination": "/streams/", "statusCode": 301 },
-    { "source": "/how-you-can-help/", "destination": "/donate/", "statusCode": 301 },
     { "source": "/home/", "destination": "/", "statusCode": 301 }
   ]
 }

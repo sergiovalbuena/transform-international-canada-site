@@ -402,7 +402,68 @@ const giving = defineCollection({
       /** From CanadaHelps' embed code: data-page-id and data-formtype (4 = securities). */
       canadaHelpsPageId: z.string(),
       canadaHelpsFormType: z.string(),
+      /** The link under the form, to the same form on CanadaHelps' own website. */
+      directText: z.string(),
+      directLabel: z.string(),
+      canadaHelpsUrl: z.url(),
     }),
+  }),
+});
+
+// ---------------------------------------------------------------------------
+// How You Can Help (/how-you-can-help/). Programs and legacy options are named
+// entries, like page sections, so editors can change the text but not add,
+// remove or reorder them. Program buttons go to the program's own Zeffy form
+// (zeffyUrl in its file); programs that use the general form also get a link
+// to their page.
+// ---------------------------------------------------------------------------
+const helpText = {
+  heading: z.string(),
+  body: z.array(z.string()).default([]),
+};
+const help = defineCollection({
+  loader: glob({ pattern: 'help.json', base: './src/content/settings' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    eyebrow: z.string().optional(),
+    heading: z.string(),
+    intro: z.array(z.string()).default([]),
+    needs: z.object({
+      heading: z.string(),
+      text: z.string().optional(),
+      programs: keyed(
+        z.object({
+          project: reference('projects'),
+          title: z.string(),
+          /** e.g. "2027 goal: $50,000". Leave out to hide it. */
+          goal: z.string().optional(),
+          body: z.array(z.string()).default([]),
+          list: z.array(z.string()).default([]),
+          button: z.string(),
+        }),
+      ),
+      /** Under the cards of programs that use the general form. */
+      generalNote: z.string().optional(),
+    }),
+    general: z.object({ ...helpText, button: z.string() }),
+    legacy: z.object({
+      eyebrow: z.string().optional(),
+      heading: z.string(),
+      intro: z.array(z.string()).default([]),
+      contactLabel: z.string(),
+      options: keyed(
+        z.object({
+          /** The web anchor, e.g. "securities" makes /how-you-can-help/#securities. */
+          id: z.string(),
+          title: z.string(),
+          body: z.array(z.string()).default([]),
+          link: link.optional(),
+        }),
+      ),
+    }),
+    volunteer: z.object({ ...helpText, link: link.optional() }),
+    fundraise: z.object({ ...helpText, link: link.optional() }),
   }),
 });
 
@@ -526,4 +587,4 @@ const home = defineCollection({
 export type HomeBlock = z.infer<typeof homeBlock>;
 export type BlockOf<T extends HomeBlock['type']> = Extract<HomeBlock, { type: T }>;
 
-export const collections = { projects, stories, pages, site, giving, home };
+export const collections = { projects, stories, pages, site, giving, help, home };

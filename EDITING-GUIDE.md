@@ -52,7 +52,7 @@ The menu on the left lists everything you can edit:
 | **Stories** | The news stories (add a new one here) |
 | **Programs** | One page per program: Street Business School, Rwanda Rising, STREAMS… |
 | **Home page** | Every section of the home page, from top to bottom |
-| **About pages** | Who we are, The Transform Story, Board of Directors, Partners, What we do, Contact |
+| **About pages** | Who we are, The Transform Story, Board of Directors, Partners, What we do, Contact, How You Can Help |
 | **Gift levels and Donate page** | The suggested gift amounts ($410, $360…) and the Donate page text |
 | **Site settings** | Contact emails, phone, address, footer, menu labels |
 | **Photos** | All the photos on the site, in folders |

@@ -31,6 +31,13 @@ export async function getPublishedLevels(where?: GivingPlace, project?: string) 
   );
 }
 
+/** The How You Can Help page. */
+export async function getHelp() {
+  const entry = await getEntry('help', 'help');
+  if (!entry) throw new Error('Missing src/content/settings/help.json');
+  return entry.data;
+}
+
 /** The home page's ordered list of blocks. */
 export async function getHome() {
   const entry = await getEntry('home', 'home');

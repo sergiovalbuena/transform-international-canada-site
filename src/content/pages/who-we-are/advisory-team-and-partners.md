@@ -44,7 +44,7 @@ sections:
       - title: Open Hands Education Trust
       - title: Rwanda Rising
       - title: Love a Village
-      - title: Development Training & Technical Centre
+      - title: WEFTA
 
   supporters:
     type: text

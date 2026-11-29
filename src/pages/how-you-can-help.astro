@@ -1,0 +1,398 @@
+---
+/**
+ * How You Can Help. All text comes from src/content/settings/help.json;
+ * donation links come from each program's file (zeffyUrl) and giving.json.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import Tag from '../components/ui/Tag.astro';
+import { emphasize, getGiving, getHelp, getSite, plain, projectHref, rich } from '../lib/content';
+
+const help = await getHelp();
+const giving = await getGiving();
+const site = await getSite();
+
+const programs = await Promise.all(
+  help.needs.programs.map(async (item) => {
+    const project = await getEntry(item.project);
+    if (!project) throw new Error(`help.json: unknown program "${item.project.id}"`);
+    const ownForm = project.data.zeffyUrl !== giving.generalZeffyUrl;
+    return { ...item, project, ownForm };
+  }),
+);
+
+const jump = [
+  { href: '#program-needs', label: plain(help.needs.heading) },
+  { href: '#general-support', label: plain(help.general.heading) },
+  { href: '#legacy', label: plain(help.legacy.heading) },
+  { href: '#volunteer', label: plain(help.volunteer.heading) },
+  { href: '#fundraise', label: plain(help.fundraise.heading) },
+];
+const legacyMail = `mailto:${site.contact.legacy}?subject=Legacy%20gift`;
+---
+
+<BaseLayout title={help.title} description={help.description}>
+  <section class="help-hero" aria-labelledby="page-title">
+    <div class="container-site help-hero-inner">
+      {help.eyebrow && <p class="eyebrow">{help.eyebrow}</p>}
+      <h1 id="page-title" class="heading-xl" set:html={emphasize(help.heading)} />
+      {help.intro.map((para) => <p class="lede" set:html={rich(para)} />)}
+      <nav aria-label="On this page">
+        <ul class="jump">
+          {jump.map((j) => (
+            <li>
+              <a href={j.href}>{j.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section id="program-needs" class="section band-cream" aria-labelledby="needs-title">
+    <div class="container-site">
+      <div class="help-head">
+        <h2 id="needs-title" class="heading-md" set:html={emphasize(help.needs.heading)} />
+        {help.needs.text && <p class="help-small">{help.needs.text}</p>}
+      </div>
+      <ul class="needs-grid">
+        {
+          programs.map((item) => {
+            const p = item.project.data;
+            return (
+              <li class="need" style={`--accent: var(--color-${p.accent})`}>
+                <div class="need-body">
+                  <Tag accent={p.accent}>{p.place}</Tag>
+                  <h3 class="need-title">
+                    <a href={projectHref(item.project.id)}>{item.title}</a>
+                  </h3>
+                  {item.goal && (
+                    <p class="need-goal">
+                      <Icon name="growth" size={20} />
+                      <span>{item.goal}</span>
+                    </p>
+                  )}
+                  {item.body.map((para) => <p set:html={rich(para)} />)}
+                  {item.list.length > 0 && (
+                    <ul class="need-list">
+                      {item.list.map((point) => (
+                        <li>
+                          <Icon name="check" size={16} />
+                          <span set:html={rich(point)} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                <div class="need-actions">
+                  {item.ownForm ? (
+                    <Button href={p.zeffyUrl} variant="donate" icon="heart" srContext={`(opens the secure Zeffy donation form for ${p.shortTitle})`}>
+                      {item.button}
+                    </Button>
+                  ) : (
+                    <>
+                      <Button href={giving.generalZeffyUrl} variant="outline" srContext={`${p.shortTitle} (opens our general Zeffy donation form)`}>
+                        {item.button}
+                      </Button>
+                      {help.needs.generalNote && <p class="help-small">{help.needs.generalNote}</p>}
+                    </>
+                  )}
+                  <a href={projectHref(item.project.id)} class="link-arrow">
+                    About {p.shortTitle}
+                    <Icon name="arrow" size={20} />
+                  </a>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="general-support" class="section band-green" aria-labelledby="general-title">
+    <div class="container-site general">
+      <div class="general-copy">
+        <h2 id="general-title" class="heading-md" set:html={emphasize(help.general.heading)} />
+        {help.general.body.map((para) => <p set:html={rich(para)} />)}
+      </div>
+      <div class="general-actions">
+        <Button href={giving.generalZeffyUrl} variant="donate" size="lg" icon="heart" srContext="(opens the secure Zeffy donation form)">
+          {help.general.button}
+        </Button>
+        <a href={`mailto:${site.contact.donations}`} class="link-arrow">
+          <Icon name="mail" size={20} />
+          Send an e-transfer to {site.contact.donations}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="legacy" class="section band-sand" aria-labelledby="legacy-title">
+    <div class="container-site">
+      <div class="help-head">
+        {help.legacy.eyebrow && <p class="eyebrow">{help.legacy.eyebrow}</p>}
+        <h2 id="legacy-title" class="heading-md" set:html={emphasize(help.legacy.heading)} />
+        {help.legacy.intro.map((para) => <p set:html={rich(para)} />)}
+        <a href={legacyMail} class="link-arrow">
+          <Icon name="mail" size={20} />
+          {help.legacy.contactLabel}
+        </a>
+        <p class="help-small">
+          <a href={legacyMail} class="link-underline">{site.contact.legacy}</a>
+        </p>
+      </div>
+      <div class="legacy-grid">
+        {
+          help.legacy.options.map((option) => (
+            <article id={option.id} class="legacy-option" aria-labelledby={`${option.id}-title`}>
+              <h3 id={`${option.id}-title`} class="legacy-title">{option.title}</h3>
+              {option.body.map((para) => <p set:html={rich(para)} />)}
+              {option.link && (
+                <a href={option.link.href} class="link-arrow">
+                  {option.link.label}
+                  <Icon name="arrow" size={20} />
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-cream" aria-label="Volunteer and fundraise">
+    <div class="container-site involve-grid">
+      {
+        [
+          { id: 'volunteer', icon: 'hands' as const, ...help.volunteer },
+          { id: 'fundraise', icon: 'megaphone' as const, ...help.fundraise },
+        ].map((block) => (
+          <article id={block.id} class="involve" aria-labelledby={`${block.id}-title`}>
+            <Icon name={block.icon} size={32} />
+            <h2 id={`${block.id}-title`} class="heading-sm" set:html={emphasize(block.heading)} />
+            {block.body.map((para) => <p set:html={rich(para)} />)}
+            {block.link && (
+              <a href={block.link.href} class="link-arrow">
+                {block.link.label}
+                <Icon name="arrow" size={20} />
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .help-hero {
+    background: var(--color-sand);
+  }
+  .help-hero-inner {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(4rem, 3rem + 5vw, 7rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+  .help-hero-inner .lede {
+    max-width: 46rem;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-green-700);
+  }
+  .jump a:hover {
+    border-color: var(--color-green-700);
+  }
+
+  .help-head {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 46rem;
+    margin-bottom: 2.5rem;
+  }
+  .help-small {
+    font-size: 0.95rem;
+    color: var(--color-ink-muted);
+  }
+
+  /* Program needs */
+  .needs-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .needs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .need {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    border-top: 6px solid var(--accent);
+    box-shadow: var(--shadow-soft);
+  }
+  .need-body {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    justify-items: start;
+  }
+  .need-title {
+    font-size: var(--text-step-2);
+  }
+  .need-title a {
+    text-decoration: none;
+  }
+  .need-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .need-goal {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-gold-100);
+    font-weight: 700;
+  }
+  .need-goal :global(svg) {
+    color: var(--color-gold-700);
+  }
+  .need-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .need-list li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .need-list :global(svg) {
+    flex: none;
+    margin-top: 0.3rem;
+    color: var(--color-green-700);
+  }
+  .need-actions {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .need-actions :global(.btn) {
+    white-space: normal;
+    text-align: left;
+  }
+
+  /* General support */
+  .general {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .general-copy {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .general-copy p {
+    color: rgb(251 247 240 / 0.88);
+  }
+  .general-copy :global(strong) {
+    color: var(--color-cream);
+    overflow-wrap: anywhere;
+  }
+  .general-actions {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .general-actions :global(.btn) {
+    white-space: normal;
+    text-align: left;
+  }
+  .general-actions .link-arrow {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 64rem) {
+    .general {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  /* Legacy gifts */
+  .legacy-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .legacy-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .legacy-option {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    scroll-margin-top: 6rem;
+  }
+  .legacy-title {
+    font-size: var(--text-step-1);
+  }
+  #legacy .help-head .link-arrow,
+  .help-small a {
+    overflow-wrap: anywhere;
+  }
+
+  /* Volunteer and fundraise */
+  .involve-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .involve-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .involve {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    scroll-margin-top: 6rem;
+  }
+  .involve > :global(svg) {
+    color: var(--color-green-700);
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+</style>

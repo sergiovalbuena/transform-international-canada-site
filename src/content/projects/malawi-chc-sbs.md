@@ -3,7 +3,7 @@ title: Community Health Clubs + Street Business School, Malawi
 shortTitle: Community Health Clubs + SBS
 order: 8
 country: malawi
-place: Rumphi and Mzimbe North Districts, Malawi
+place: Rumphi and Mzimba North Districts, Malawi
 partner: Transform International and Love a Village
 accent: malawi
 status: full
@@ -30,10 +30,10 @@ sections:
     type: text
     id: love-a-village
     eyebrow: Partnership
-    heading: Love a Village and *Mzimbe North*
+    heading: Love a Village and *Mzimba North*
     body:
-      - In addition, we are working with another Canadian charity – Love a Village (LAVC) – and their on-the-ground organization – Love a Village Malawi (LAVM) – to initiate the program in Mzimbe North District in an area where cholera has been rampant and deadly.
-      - This will not only help to address health issues in the Vongo region of Mzimbe North but will embed training knowledge in the LAVM staff for future use.
+      - In addition, we are working with another Canadian charity – Love a Village (LAVC) – and their on-the-ground organization – Love a Village Malawi (LAVM) – to initiate the program in Mzimba North District in an area where cholera has been rampant and deadly.
+      - This will not only help to address health issues in the Vongo region of Mzimba North but will embed training knowledge in the LAVM staff for future use.
 
   joyce:
     type: person
@@ -52,7 +52,7 @@ sections:
     eyebrow: Looking ahead
     heading: Next steps for the *pilot*
     list:
-      - Launch 5 Community Health Clubs in Mzimbe North District that include SBS training to foster economic development
+      - Launch 5 Community Health Clubs in Mzimba North District that include SBS training to foster economic development
       - Ensure LAVM is equipped to continue spreading the program in their focus area
       - Complete the fundraising required, and launch the scale-up program in Rumphi District
       - Track outcomes and share our data with others, including our government partners

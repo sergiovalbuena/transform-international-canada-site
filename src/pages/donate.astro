@@ -3,12 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import Tag from '../components/ui/Tag.astro';
-import { emphasize, formatMoney, getGiving, getProjects, getPublishedLevels, getSite, plain, projectHref } from '../lib/content';
+import { emphasize, formatMoney, getGiving, getHelp, getProjects, getPublishedLevels, getSite, plain, projectHref } from '../lib/content';
 
 // All text and links on this page come from src/content/settings/giving.json
 // and the program files in src/content/projects/.
 const giving = await getGiving();
 const site = await getSite();
+const help = await getHelp();
 const projects = await getProjects();
 const page = giving.page;
 const securities = giving.securities;
@@ -136,6 +137,7 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
           ))}
         </ul>
       </div>
+      <div class="ch-column">
       <div class="form-frame" data-ch>
         <div class="form-placeholder" data-ch-placeholder>
           <Icon name="growth" size={40} />
@@ -145,6 +147,14 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
             Show the securities form
           </button>
         </div>
+      </div>
+      <p class="ch-direct">
+        {securities.directText}{' '}
+        <a href={securities.canadaHelpsUrl} rel="noopener" class="link-underline">
+          {securities.directLabel}
+          <span class="visually-hidden">(opens CanadaHelps’ website)</span>
+        </a>
+      </p>
       </div>
     </div>
   </section>
@@ -199,12 +209,14 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
           <a href={`mailto:${site.contact.donations}`} class="link-arrow">
             {site.contact.donations}
           </a>
+          <a href="/how-you-can-help/#general-support" class="link-arrow">More about general support</a>
         </li>
         <li>
           <Icon name="growth" size={30} />
           <h3>Gifts of stock and securities</h3>
           <p>{securities.cardText}</p>
-          <a href="#securities" class="link-arrow">See how to give securities</a>
+          <a href="#securities" class="link-arrow">Use the securities form</a>
+          <a href="/how-you-can-help/#securities" class="link-arrow">About gifts of securities</a>
         </li>
         <li>
           <Icon name="gift" size={30} />
@@ -213,20 +225,17 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
           <p class="other-aside">
             To give shares now, use our <a href="#securities">securities form</a>.
           </p>
+          <a href="/how-you-can-help/#legacy" class="link-arrow">Learn about legacy gifts</a>
           <a href={`mailto:${site.contact.legacy}?subject=Legacy%20gift`} class="link-arrow">
-            Email Carl Monk about a legacy gift
+            {help.legacy.contactLabel}
           </a>
         </li>
         <li>
           <Icon name="hands" size={30} />
           <h3>Volunteer or fundraise</h3>
           <p>{page.volunteer}</p>
-          <a href={`mailto:${site.contact.general}?subject=Volunteering`} class="link-arrow">
-            Email us about volunteering
-          </a>
-          <a href={`mailto:${site.contact.general}?subject=Fundraising`} class="link-arrow">
-            Email us about fundraising
-          </a>
+          <a href="/how-you-can-help/#volunteer" class="link-arrow">Volunteer with us</a>
+          <a href="/how-you-can-help/#fundraise" class="link-arrow">Fundraise for us</a>
         </li>
       </ul>
     </div>
@@ -341,6 +350,15 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
   .form-frame[data-ch] :global(iframe) {
     height: auto;
     min-height: 40rem;
+  }
+  /* Under the form, spanning both columns on wide screens. */
+  .ch-column {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .ch-direct {
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
   .securities-points {
     display: grid;

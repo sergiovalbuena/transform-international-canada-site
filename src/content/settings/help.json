@@ -1,0 +1,156 @@
+{
+  "title": "How You Can Help",
+  "description": "Support Transform International (Canada): give to a program or to our general fund, leave a legacy gift, volunteer or fundraise with us.",
+  "eyebrow": "Get involved",
+  "heading": "How you can *help*",
+  "intro": [
+    "You have many options for supporting Transform International Canada (TIC), including donations to the organization or specific programs, bequests and gifts, volunteering, and helping us fundraise.",
+    "Donate directly to the program of your choice or help TIC grow with an unrestricted donation!"
+  ],
+  "needs": {
+    "heading": "2026–27 program *needs*",
+    "text": "All amounts are in Canadian dollars.",
+    "programs": {
+      "street-business-school": {
+        "project": "thars",
+        "title": "Burundi – Street Business School",
+        "goal": "2027 goal: $50,000",
+        "body": [
+          "Our graduates double their incomes within a year of completing our program. Building on this success in Gitega at our current school, our expansion into Muyinga marks the establishment of our second all-women’s school in January 2027. With 50% of the 2027 funding already secured for both schools, your support will help fully fund these programs and establish a third school.",
+          "Our vision is to expand across Burundi, empowering as many women as possible to lift themselves and their families out of poverty through entrepreneurship. Help us achieve this vision by sponsoring a participant, an entire cohort or a new school."
+        ],
+        "button": "Support the Burundi Street Business School program"
+      },
+      "open-hands-india": {
+        "project": "india-ohet",
+        "title": "Open Hands India Program",
+        "body": [
+          "Our partner, OHET, is located in Bihar, one of India’s most economically challenged states. Through community-based programs, OHET helps families build healthier, more secure futures. Programs include:"
+        ],
+        "list": [
+          "Free skills training for rural women and older girls, helping them earn income and support their families",
+          "A no-cost elementary school for children from disadvantaged families",
+          "School and university support for students who have lost one or both parents",
+          "Food and essential supplies for vulnerable elderly and disabled villagers",
+          "Clean water, sanitation, and hygiene (WASH) projects in drought-affected communities"
+        ],
+        "button": "Support the Open Hands India program"
+      },
+      "rwanda-rising": {
+        "project": "rwanda-risings-progress",
+        "title": "Rwanda Rising",
+        "goal": "2027 goal: $50,000",
+        "body": [
+          "Our priority is sponsoring kids’ education. We provide school lunch, notebooks and a uniform to day students; a year of great education at a boarding school for top-performing students from the poorest families; and living stipends for scholarship winners in university. Every year, we partner with local schools to tackle a pressing need such as water filtration systems. Now, we also support an “alumni association” – the recipients of support are working together to give back! It is so exciting to see the long-term impact of this program."
+        ],
+        "button": "Support the Rwanda Rising program"
+      },
+      "streams": {
+        "project": "streams",
+        "title": "STREAMS",
+        "body": [
+          "As we strengthen the sustainability of WASH systems, our goal is to bring every health facility up to minimum service standards. STREAMS is working in Rumphi District and developing a program in Likoma District to build stronger health systems and ensure lasting, locally led improvements. Looking ahead:"
+        ],
+        "list": [
+          "Seeking funding for urgent septic sanitation needs at St. Peter’s Hospital in Likoma District.",
+          "Exploring the use of solar-powered electric vehicles to safely transport medical waste to Likoma’s Chima Hospital.",
+          "Raising funds with Rotary Clubs for upgrades to healthcare facilities in Rumphi and Likoma districts.",
+          "Finalizing a revised STREAMS monitoring system with clearer performance metrics."
+        ],
+        "button": "Support the STREAMS program"
+      },
+      "chc-sbs-malawi": {
+        "project": "malawi-chc-sbs",
+        "title": "Community Health Clubs + Street Business School, Malawi",
+        "body": [
+          "Building on our experience with Community Health Clubs (Malawi) and Street Business School training (Burundi), we are piloting a blend of these two programs in Rumphi District, Malawi. Both the district government and the national government’s Gender and Community Empowerment are partnering with us on this initiative. We are working with another Canadian charity partner, Love a Village Malawi (LAVM), to initiate the program in Mzimba North District where cholera has been rampant and deadly."
+        ],
+        "button": "Support this program"
+      },
+      "youth-trades": {
+        "project": "youth-trades",
+        "title": "Youth Trades Program, Rwanda",
+        "body": [
+          "Limited access to vocational training, financial constraints, and a mismatch between education and labour market needs often leave youth without clear pathways to meaningful employment. Together with our partner Friends Peace House, we train up to 270 students each year across five vocational disciplines: sewing, culinary arts, hairdressing, construction, and auto mechanics. We equip young people with practical, marketable skills that lead to employment, entrepreneurship, and greater economic independence."
+        ],
+        "button": "Support this program"
+      },
+      "menstrual-hygiene": {
+        "project": "rdp-pads-program",
+        "title": "Youth Menstrual Hygiene Program, Malawi",
+        "body": [
+          "Through our partnership with Rural Development Partners (RDP), we help overcome a major barrier to education and independence for young women and girls: period poverty. Our practical, community-led approach combines health education with sewing skills. Girls and young women learn to produce high-quality reusable menstrual pads from locally available materials while learning about reproductive health, hygiene, and personal wellbeing. We also support mothers’ groups for sewing training and fostering their leadership skills."
+        ],
+        "button": "Support this program"
+      }
+    },
+    "generalNote": "Gifts to this program go through our general donation form. Choose the program on the form’s second step."
+  },
+  "general": {
+    "heading": "General *support*",
+    "body": [
+      "Give through our secure donation form, or send your donation by e-transfer to **donations@transforminternational.ca**. Please include your name, mailing address, and any instructions regarding your donation.",
+      "Donations above $25 will receive a receipt for income tax in Canada."
+    ],
+    "button": "General support for Transform Int’l (Canada)"
+  },
+  "legacy": {
+    "eyebrow": "Other forms of support",
+    "heading": "Legacy *gifts*",
+    "intro": [
+      "We recommend if you are contemplating a legacy gift that you speak with your estate lawyer and/or an independent financial advisor. Feel free to give them our contact information should they or you have questions. For information about any of the following options, please contact Nancy Gilbert."
+    ],
+    "contactLabel": "Email Nancy Gilbert about a legacy gift",
+    "options": {
+      "bequests": {
+        "id": "bequests",
+        "title": "Bequests: leave a lasting legacy",
+        "body": [
+          "A gift in your will, no matter the size, is a meaningful way to create lasting change for generations to come. A charitable bequest is simple to arrange, can be amended as your circumstances change, and may provide significant tax benefits to your estate.",
+          "If you choose to include TIC in your will, we would welcome the opportunity to understand your wishes and personally thank you for your generosity."
+        ]
+      },
+      "securities": {
+        "id": "securities",
+        "title": "Gifts of stocks and securities: tax-efficient giving",
+        "body": [
+          "Gifts of publicly traded stocks, mutual funds and other qualifying securities are a tax-efficient way to support TIC, either during your lifetime or as part of your estate planning.",
+          "By donating appreciated securities directly to TIC rather than selling them and donating the proceeds, you eliminate the taxable capital gain while receiving a charitable tax receipt for the fair market value of your gift. It is an incredibly tax-efficient means of giving!",
+          "Whether you choose to give today or leave a lasting legacy, your generosity helps create sustainable opportunities for individuals, families and communities. Please contact us to discuss how to arrange a gift of securities."
+        ],
+        "link": {
+          "label": "To give shares now, use our securities form",
+          "href": "/donate/#securities"
+        }
+      },
+      "registered": {
+        "id": "rrsp-rrif-tfsa",
+        "title": "Gifts of RRSPs, RRIFs and TFSAs",
+        "body": [
+          "Designating TIC as a beneficiary of all or a portion of your Registered Retirement Savings Plan (RRSP), Registered Retirement Income Fund (RRIF) or Tax-Free Savings Account (TFSA) is a simple and meaningful way to leave a legacy.",
+          "You can name multiple beneficiaries, allowing you to provide for your loved ones while also supporting the work of TIC. You will receive a charitable tax receipt for the value of the gift received, reducing your estate’s overall tax liability.",
+          "Please consult your financial or legal advisor to determine the most appropriate approach for your circumstances."
+        ]
+      }
+    }
+  },
+  "volunteer": {
+    "heading": "Volunteer *with us*",
+    "body": [
+      "Are you interested in helping us advance our mission of reducing poverty, expanding access to education, and improving water, sanitation and hygiene (WASH) in communities around the world?",
+      "As a growing international development charity, TIC welcomes individuals with ideas for new programs, those interested in developing or leading programs, and individuals with board experience or looking to gain governance experience.",
+      "We also welcome volunteers with skills in fundraising, accounting, management, communications and web development. Whether you are an experienced professional or looking to develop new skills, volunteering with TIC is an opportunity to make a meaningful and lasting impact.",
+      "We would love to hear from you!"
+    ],
+    "link": {
+      "label": "Contact us about volunteering",
+      "href": "/contact/"
+    }
+  },
+  "fundraise": {
+    "heading": "Fundraise *for us*",
+    "body": [
+      "There are many ways you can help: share campaigns on Facebook, present to a local Rotary Club, or simply introduce friends and family looking for opportunities to make a difference. [Contact us](/contact/) to connect further."
+    ]
+  }
+}

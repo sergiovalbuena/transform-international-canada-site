@@ -14,6 +14,7 @@ sections:
     list:
       - "[Teaching business skills to small-scale entrepreneurs in Burundi](/thars/) with THARS (Trauma Healing and Reconciliation Services)."
       - "[STREAMS](/streams/) - sustaining water, sanitation and hygiene (WASH) systems in healthcare facilities in Malawi with DAMRA (Development Action for Marginalized Rural Areas), Rural Development Partners, Development Training & Technical Centres (DTTC) and district governments."
+      - "[Scaling up the Community Health Club (CHC) program while innovating to include Street Business School (SBS) training in Rumphi District, Malawi](/malawi-chc-sbs/)."
       - "[Supporting children, young adults and orphans in schools and universities in Rwanda](/rwanda-risings-progress/) with Rwanda Rising."
       - "[Providing upgrades to healthcare facilities in Malawi](/streams/#outcomes) with the Rotary Club of West Shore and the WASH E-club."
       - "[Supporting sewing training for young women to provide menstrual products in Malawi](/rdp-pads-program/) with Rural Development Partners."

@@ -404,6 +404,71 @@ function pageEntry([slug, label]) {
   };
 }
 
+function helpEntry() {
+  const path = 'src/content/settings/help.json';
+  const { data } = readEntry(path);
+  const paragraphs = (name, label = 'Paragraphs') => f.list(f.text(name, label, `One box per paragraph. ${MARKUP}`));
+  const programLabel = Object.fromEntries(projects.map((p) => [p.id, p.data.shortTitle]));
+  return {
+    name: 'page-how-you-can-help',
+    label: 'How You Can Help',
+    type: 'file',
+    path,
+    format: 'json',
+    operations: noDelete,
+    fields: [
+      f.string('title', 'Page title', 'Shown in the browser tab and in search results.'),
+      f.text('description', 'Search results summary', 'One or two sentences that Google shows under the page title.'),
+      f.string('eyebrow', 'Small label above the heading'),
+      f.string('heading', 'Big heading', HEADING),
+      paragraphs('intro', 'Introduction'),
+      f.object('needs', '1. Program needs', [
+        f.string('heading', 'Heading', HEADING),
+        f.text('text', 'Line under the heading', 'Optional.'),
+        f.object(
+          'programs',
+          'Programs',
+          Object.entries(data.needs.programs).map(([key, item], i) =>
+            f.object(key, `${i + 1}. ${programLabel[item.project] ?? key}`, [
+              f.string('title', 'Title'),
+              f.string('goal', 'Goal', 'Optional, e.g. “2027 goal: $50,000”. Leave empty to hide it.'),
+              paragraphs('body'),
+              f.list(f.text('list', 'Ticked list', `Optional. One box per point. ${MARKUP}`)),
+              f.string('button', 'Button text', 'The button goes to this program’s Zeffy form (or the general form if it has none).'),
+            ]),
+          ),
+          'One card per program, in this order. To add, remove or move a program, ask the website developer.',
+        ),
+        f.text('generalNote', 'Note under programs without their own form'),
+      ]),
+      f.object('general', '2. General support', [
+        f.string('heading', 'Heading', HEADING),
+        paragraphs('body'),
+        f.string('button', 'Button text', 'The button goes to the general Zeffy form.'),
+      ]),
+      f.object('legacy', '3. Legacy gifts', [
+        f.string('eyebrow', 'Small label above the heading'),
+        f.string('heading', 'Heading', HEADING),
+        paragraphs('intro', 'Introduction'),
+        f.string('contactLabel', 'Email link text', 'The email address is the “Legacy gifts email” in Site settings.'),
+        f.object(
+          'options',
+          'Options',
+          Object.entries(data.legacy.options).map(([key, item], i) =>
+            f.object(key, `${i + 1}. ${clip(plain(item.title))}`, [
+              f.string('title', 'Title'),
+              paragraphs('body'),
+              ...(item.link ? [linkField('link', 'Link')] : []),
+            ]),
+          ),
+        ),
+      ]),
+      f.object('volunteer', '4. Volunteer with us', [f.string('heading', 'Heading', HEADING), paragraphs('body'), linkField('link', 'Link')]),
+      f.object('fundraise', '5. Fundraise for us', [f.string('heading', 'Heading', HEADING), paragraphs('body')]),
+    ],
+  };
+}
+
 function homeEntry() {
   const path = 'src/content/settings/home.json';
   const { data } = readEntry(path);
@@ -495,6 +560,9 @@ function givingEntry() {
         f.list(f.text('points', 'Ticked points', 'e.g. the year-end deadline. Check the date each year.')),
         f.string('heroLink', 'Link at the top of the Donate page'),
         f.text('cardText', 'Text in “Other ways to give”'),
+        f.string('directText', 'Line under the form', 'e.g. Prefer to give on CanadaHelps’ website?'),
+        f.string('directLabel', 'Link text under the form'),
+        f.string('canadaHelpsUrl', 'CanadaHelps securities form address', 'Only change this if TIC creates a new CanadaHelps form.'),
       ]),
       f.text('taxReceipt', 'Tax receipt sentence'),
       f.text('zeffyNote', 'About Zeffy (long)'),
@@ -610,7 +678,7 @@ function buildConfig() {
       stories,
       { name: 'programs', label: 'Programs', type: 'group', items: projects.map(programEntry) },
       homeEntry(),
-      { name: 'about', label: 'About pages', type: 'group', items: pageFiles.map(pageEntry) },
+      { name: 'about', label: 'About pages', type: 'group', items: [...pageFiles.map(pageEntry), helpEntry()] },
       givingEntry(),
       siteEntry(),
     ],
