@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import Tag from '../components/ui/Tag.astro';
-import { emphasize, formatMoney, getGiving, getHelp, getProjects, getPublishedLevels, getSite, plain, projectHref } from '../lib/content';
+import CampaignPromo from '../components/ui/CampaignPromo.astro';
+import { emphasize, formatMoney, getCampaign, getGiving, getHelp, getProjects, getPublishedLevels, getSite, plain, projectHref } from '../lib/content';
 
 // All text and links on this page come from src/content/settings/giving.json
 // and the program files in src/content/projects/.
@@ -11,6 +12,7 @@ const giving = await getGiving();
 const site = await getSite();
 const help = await getHelp();
 const projects = await getProjects();
+const campaignProgram = (await getCampaign()).program.id;
 const page = giving.page;
 const securities = giving.securities;
 const programCards = await Promise.all(
@@ -79,6 +81,7 @@ const generalForm = programCards.filter(({ project }) => project.data.zeffyUrl =
                   ) : (
                     <p class="program-outcome">{p.outcome}</p>
                   )}
+                  {project.id === campaignProgram && <CampaignPromo variant="line" />}
                 </div>
                 <Button href={p.zeffyUrl} variant="donate" icon="heart" srContext={`to ${p.shortTitle} (opens the secure Zeffy donation form)`}>
                   Give to {p.shortTitle}

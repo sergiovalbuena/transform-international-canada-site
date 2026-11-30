@@ -3,6 +3,7 @@ import type { BlockOf } from '../../content.config';
 import Button from '../ui/Button.astro';
 import GivingCards from '../ui/GivingCards.astro';
 import Icon from '../ui/Icon.astro';
+import CampaignPromo from '../ui/CampaignPromo.astro';
 import { emphasize, getGiving, getPublishedLevels } from '../../lib/content';
 
 type Props = BlockOf<'givingLevels'>;
@@ -35,9 +36,15 @@ const split = (await getPublishedLevels('home')).length <= 2;
       <GivingCards where="home" />
     </div>
   </div>
+  <div class="container-site giving-promo" data-reveal>
+    <CampaignPromo />
+  </div>
 </section>
 
 <style>
+  .giving-promo {
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
   .giving-layout {
     display: grid;
     gap: clamp(2.5rem, 2rem + 3vw, 4rem);

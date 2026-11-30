@@ -9,10 +9,11 @@ const site = await getSite();
 const year = new Date().getFullYear();
 
 // Menus with sub-pages become footer columns; single links (like Stories)
-// join the last column so no column is left with one item.
+// join the last column so no column is left with one item, after any
+// footer-only links from site.json (footer → links).
 const columns = site.nav.filter((item) => item.children.length).map((item) => ({ ...item, links: [...item.children] }));
 const singles = site.nav.filter((item) => !item.children.length);
-columns.at(-1)?.links.push(...singles.map(({ label, href }) => ({ label, href })));
+columns.at(-1)?.links.push(...site.footer.links, ...singles.map(({ label, href }) => ({ label, href })));
 ---
 
 <footer class="site-footer band-ink">

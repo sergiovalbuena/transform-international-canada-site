@@ -38,6 +38,13 @@ export async function getHelp() {
   return entry.data;
 }
 
+/** The 100 Good Persons campaign (page text and the promo used elsewhere). */
+export async function getCampaign() {
+  const entry = await getEntry('campaign', 'campaign');
+  if (!entry) throw new Error('Missing src/content/settings/campaign.json');
+  return entry.data;
+}
+
 /** The home page's ordered list of blocks. */
 export async function getHome() {
   const entry = await getEntry('home', 'home');

@@ -1,0 +1,351 @@
+---
+/**
+ * The 100 Good Persons campaign for Street Business School. All text, the
+ * levels and the photo come from src/content/settings/campaign.json.
+ *
+ * The Zeffy form and thermometer below are Zeffy's own embed code (from Carl,
+ * November 2026). Zeffy's script is added when the form section scrolls into
+ * view, so the page itself stays light; if the script can't load, the
+ * fallback iframe is shown instead. The plain link under the form always works.
+ */
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Icon from '../components/ui/Icon.astro';
+import { emphasize, formatMoney, getCampaign, rich } from '../lib/content';
+import { photo } from '../lib/images';
+
+const ZEFFY_SLUG = '100-good-persons-campaign-for-street-business-school-burundi-africa';
+const ZEFFY_FORM_URL = `https://www.zeffy.com/en-CA/donation-form/${ZEFFY_SLUG}`;
+const ZEFFY_SCRIPT = 'https://www.zeffy.com/embed/v2/zeffy-embed.js';
+
+const campaign = await getCampaign();
+const money = (n: number) => `C${formatMoney(n)}`;
+---
+
+<BaseLayout title={campaign.title} description={campaign.description} image={campaign.image.image} imageAlt={campaign.image.alt}>
+  <section class="gp-hero" aria-labelledby="page-title">
+    <div class="container-site gp-hero-inner">
+      <div class="gp-hero-copy">
+        {campaign.eyebrow && <p class="eyebrow">{campaign.eyebrow}</p>}
+        <h1 id="page-title" class="heading-xl" set:html={emphasize(campaign.heading)} />
+        {campaign.intro.map((para, i) => <p class:list={[{ lede: i === 0 }]} set:html={rich(para)} />)}
+        {campaign.tagline && <p class="gp-tagline">{campaign.tagline}</p>}
+        <div class="gp-actions">
+          <Button href="#join" variant="donate" size="lg" icon="heart">{campaign.button}</Button>
+          <a href={campaign.programLink.href} class="link-arrow">
+            {campaign.programLink.label}
+            <Icon name="arrow" size={20} />
+          </a>
+        </div>
+      </div>
+      <figure class="gp-photo">
+        <Picture
+          src={photo(campaign.image.image)}
+          alt={campaign.image.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 1008]}
+          sizes="(min-width: 64rem) 34rem, 100vw"
+          style={`object-position: ${campaign.image.position}`}
+          loading="eager"
+          fetchpriority="high"
+        />
+        {campaign.image.caption && <figcaption>{campaign.image.caption}</figcaption>}
+      </figure>
+    </div>
+  </section>
+
+  <section class="section band-cream" aria-labelledby="levels-title">
+    <div class="container-site">
+      <div class="gp-head">
+        <h2 id="levels-title" class="heading-md" set:html={emphasize(campaign.levels.heading)} />
+        {campaign.levels.text && <p class="lede">{campaign.levels.text}</p>}
+      </div>
+      <ul class="levels">
+        {
+          campaign.levels.items.map((level) => (
+            <li class:list={['level', { 'is-featured': level.featured }]}>
+              {level.featured && <p class="level-badge">{campaign.levels.featuredLabel}</p>}
+              <p class="level-amount">
+                <span class="level-big">{money(level.quarterly)}</span>
+                <span class="level-per">every three months</span>
+              </p>
+              <p class="level-year">{money(level.yearly)} a year</p>
+              <p class="level-text">{level.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="join" class="section band-sand" aria-labelledby="join-title">
+    <div class="container-site join">
+      <div class="join-copy">
+        <h2 id="join-title" class="heading-md" set:html={emphasize(campaign.form.heading)} />
+        {campaign.form.text.map((para) => <p set:html={rich(para)} />)}
+        <a href={campaign.programLink.href} class="link-arrow">
+          {campaign.programLink.label}
+          <Icon name="arrow" size={20} />
+        </a>
+      </div>
+
+      <div class="join-form" data-gp-embed data-script={ZEFFY_SCRIPT}>
+        <!-- Zeffy campaign thermometer (Zeffy's embed code; lazy-loaded by the browser). -->
+        <div class="thermo">
+          <div style="position:relative;overflow:hidden;width:100%;padding-top:120px;">
+            <iframe
+              title="Campaign progress"
+              style="position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:120px"
+              src={`https://www.zeffy.com/embed/thermometer/${ZEFFY_SLUG}`}
+              loading="lazy"
+              allowtransparency="true"></iframe>
+          </div>
+        </div>
+
+        <!-- Zeffy donation form (Zeffy's embed code; the script is added on scroll, see below). -->
+        <div class="form-box">
+          <div data-zeffy-embed data-form-url={`/embed/donation-form/${ZEFFY_SLUG}`}></div>
+          <div data-zeffy-embed-fallback style="display:none;">
+            <div style="position:relative;overflow:hidden;height:450px;width:100%;">
+              <iframe
+                title="Donation form powered by Zeffy"
+                style="position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%"
+                data-zeffy-embed-src={`https://www.zeffy.com/embed/donation-form/${ZEFFY_SLUG}`}
+                allow="payment"
+                {...{ allowpaymentrequest: true, allowtransparency: "true" }}></iframe>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-link">
+          <a href={ZEFFY_FORM_URL} rel="noopener">
+            {campaign.form.linkLabel}
+            <span class="visually-hidden">(opens the secure Zeffy donation form)</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Add Zeffy's embed script when the form is about to scroll into view. It
+  // finds [data-zeffy-embed] and builds the form there. If the script can't
+  // load, show Zeffy's fallback iframe instead (what Zeffy's own onerror does).
+  const box = document.querySelector<HTMLElement>('[data-gp-embed]');
+  const showFallback = () => {
+    document.querySelectorAll<HTMLElement>('[data-zeffy-embed-fallback]').forEach((el) => {
+      el.style.display = 'block';
+      el.querySelectorAll<HTMLIFrameElement>('iframe[data-zeffy-embed-src]').forEach((f) => {
+        f.src = f.getAttribute('data-zeffy-embed-src') ?? '';
+      });
+    });
+  };
+  const load = () => {
+    if (!box || box.dataset.loaded) return;
+    box.dataset.loaded = 'true';
+    const script = document.createElement('script');
+    script.src = box.dataset.script ?? '';
+    script.async = true;
+    script.addEventListener('error', showFallback);
+    document.body.append(script);
+  };
+  if (box) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            observer.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '600px 0px' },
+      );
+      observer.observe(box);
+    } else {
+      load();
+    }
+    // Someone jumping straight to the form (#join) gets it right away.
+    if (location.hash === '#join') load();
+  }
+</script>
+
+<style>
+  .gp-hero {
+    background:
+      radial-gradient(60rem 30rem at 85% 0%, rgb(242 196 107 / 0.45), transparent 70%),
+      var(--color-gold-100);
+  }
+  .gp-hero-inner {
+    display: grid;
+    gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+    align-items: center;
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 6.5rem) clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .gp-hero-copy {
+    display: grid;
+    gap: 1.15rem;
+    justify-items: start;
+  }
+  .gp-hero-copy > p {
+    max-width: 40rem;
+  }
+  .gp-hero .lede {
+    color: var(--color-ink);
+  }
+  .gp-tagline {
+    padding-left: 1rem;
+    border-left: 4px solid var(--color-burundi);
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100;
+    font-size: var(--text-step-1);
+    font-weight: 560;
+    line-height: 1.3;
+  }
+  .gp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+  .gp-actions :global(.btn) {
+    white-space: normal;
+    text-align: left;
+  }
+  .gp-photo {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .gp-photo :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+  }
+  .gp-photo figcaption {
+    font-size: var(--text-step--1);
+    color: var(--color-ink-muted);
+  }
+  @media (min-width: 64rem) {
+    .gp-hero-inner {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+  }
+
+  .gp-head {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+    margin-bottom: 2.5rem;
+  }
+  .levels {
+    display: grid;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+  @media (min-width: 52rem) {
+    .levels {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+    }
+  }
+  .level {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+  }
+  .level.is-featured {
+    padding-block: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem);
+    border: 3px solid var(--color-burundi);
+    box-shadow: var(--shadow-lift);
+  }
+  .level-badge {
+    justify-self: start;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-gold-100);
+    font-size: var(--text-step--1);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .level-amount {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    align-items: baseline;
+  }
+  .level-big {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100;
+    font-size: var(--text-step-4);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-green-700);
+  }
+  .level-per {
+    font-weight: 600;
+  }
+  .level-year {
+    font-weight: 700;
+    color: var(--color-gold-700);
+  }
+  .level-text {
+    color: var(--color-ink-muted);
+  }
+
+  .join {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .join-copy {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .join-form {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .thermo {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-soft);
+  }
+  /* Room for the form before it arrives, so the page doesn't jump as it loads. */
+  .form-box {
+    min-height: 32rem;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-paper);
+    box-shadow: var(--shadow-soft);
+  }
+  .form-link {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .form-link a {
+    color: var(--color-green-700);
+    text-underline-offset: 4px;
+  }
+  @media (min-width: 64rem) {
+    .join {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 4rem;
+    }
+    .join-copy {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

@@ -325,7 +325,12 @@ const site = defineCollection({
     }),
     social: z.array(z.object({ label: z.string(), href: z.url() })),
     charity: z.object({ registrationNumber: z.string(), since: z.string() }),
-    footer: z.object({ mission: z.string(), taxReceipt: z.string() }),
+    footer: z.object({
+      mission: z.string(),
+      taxReceipt: z.string(),
+      /** Extra links in the footer's last menu column (not in the top menu). */
+      links: z.array(link).default([]),
+    }),
     /** Pages not yet rebuilt: each gets a friendly "coming soon" page. */
     comingSoon: z.array(
       z.object({ slug: z.string(), title: z.string(), oldUrl: z.url().optional(), description: z.string() }),
@@ -468,6 +473,58 @@ const help = defineCollection({
 });
 
 // ---------------------------------------------------------------------------
+// The 100 Good Persons campaign page (/100-good-persons/) and the short promo
+// that links to it from the home page, the program page, the Donate page and
+// How You Can Help. The Zeffy form and thermometer are fixed in the page code
+// (src/pages/100-good-persons.astro), not here.
+// ---------------------------------------------------------------------------
+const campaign = defineCollection({
+  loader: glob({ pattern: 'campaign.json', base: './src/content/settings' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    eyebrow: z.string().optional(),
+    heading: z.string(),
+    intro: z.array(z.string()).default([]),
+    tagline: z.string().optional(),
+    /** The button at the top that scrolls down to the form. */
+    button: z.string(),
+    /** The program the campaign supports: its page shows the promo. */
+    program: reference('projects'),
+    image: sectionImage,
+    programLink: link,
+    levels: z.object({
+      heading: z.string(),
+      text: z.string().optional(),
+      items: keyed(
+        z.object({
+          quarterly: z.number(),
+          yearly: z.number(),
+          text: z.string(),
+          /** The highlighted level (only one should be). */
+          featured: z.boolean().default(false),
+        }),
+      ),
+      featuredLabel: z.string().default('Featured'),
+    }),
+    form: z.object({
+      heading: z.string(),
+      text: z.array(z.string()).default([]),
+      linkLabel: z.string(),
+    }),
+    promo: z.object({
+      eyebrow: z.string().optional(),
+      title: z.string(),
+      text: z.string(),
+      /** The link text in the banner. */
+      link: z.string(),
+      /** One line on the Street Business School cards (Donate and How You Can Help). */
+      short: z.string(),
+    }),
+  }),
+});
+
+// ---------------------------------------------------------------------------
 // Home page: an ordered list of blocks. Reorder, remove or duplicate blocks
 // here to change the page. Each "type" matches a component in
 // src/components/blocks/.
@@ -587,4 +644,4 @@ const home = defineCollection({
 export type HomeBlock = z.infer<typeof homeBlock>;
 export type BlockOf<T extends HomeBlock['type']> = Extract<HomeBlock, { type: T }>;
 
-export const collections = { projects, stories, pages, site, giving, help, home };
+export const collections = { projects, stories, pages, site, giving, help, campaign, home };

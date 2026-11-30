@@ -111,7 +111,13 @@
   },
   "footer": {
     "mission": "We help communities help themselves by providing tools, resources and skills development — always through local partners who know their communities best.",
-    "taxReceipt": "Donations of more than $25 receive an official Canadian tax receipt."
+    "taxReceipt": "Donations of more than $25 receive an official Canadian tax receipt.",
+    "links": [
+      {
+        "label": "100 Good Persons",
+        "href": "/100-good-persons/"
+      }
+    ]
   },
   "comingSoon": []
 }

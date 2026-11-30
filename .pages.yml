@@ -3576,6 +3576,178 @@ content:
                 type: text
                 description: One box per paragraph. Put **double asterisks** around words to make them bold, and write [the words](/page/) to make a link.
                 list: true
+      - name: page-100-good-persons
+        label: 100 Good Persons campaign
+        type: file
+        path: src/content/settings/campaign.json
+        format: json
+        operations: *a1
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search results summary
+            type: text
+            description: One or two sentences that Google shows under the page title.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Big heading
+            type: string
+            description: Put *single asterisks* around a word or two to show them in the accent colour.
+          - name: intro
+            label: Introduction
+            type: text
+            description: One box per paragraph. Put **double asterisks** around words to make them bold, and write [the words](/page/) to make a link.
+            list: true
+          - name: tagline
+            label: Tagline
+            type: text
+            description: Shown under the introduction.
+          - name: button
+            label: Button text
+            type: string
+            description: The button at the top scrolls down to the donation form.
+          - name: image
+            label: Photo
+            type: object
+            description: Also used in the campaign banner on the home page and the Street Business School page.
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                options:
+                  media: photos
+                  path: src/assets/photos/burundi
+              - name: alt
+                label: Photo description
+                type: string
+                description: Describe the photo for people who can’t see it.
+              - name: caption
+                label: Caption
+                type: string
+                description: Optional. Shown under the photo.
+          - name: programLink
+            label: Link to the program page
+            type: object
+            fields:
+              - name: label
+                label: Button or link text
+                type: string
+              - name: href
+                label: Goes to
+                type: string
+                description: A page on the site, like /donate/, or a full address starting with https://
+          - name: levels
+            label: Quarterly gift levels
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                description: Put *single asterisks* around a word or two to show them in the accent colour.
+              - name: text
+                label: Line under the heading
+                type: text
+                description: Optional.
+              - name: items
+                label: Levels
+                type: object
+                description: Three levels, in this order. Donors choose their amount on the Zeffy form, so keep these in line with the form. To add or remove a level, ask the website developer.
+                fields:
+                  - name: fifty
+                    label: 1. C$50 every three months
+                    type: object
+                    fields:
+                      - name: quarterly
+                        label: Amount every three months (C$)
+                        type: number
+                      - name: yearly
+                        label: Amount per year (C$)
+                        type: number
+                      - name: text
+                        label: What it does
+                        type: text
+                      - name: featured
+                        label: Highlight this level
+                        type: boolean
+                  - name: one-twenty-five
+                    label: 2. C$125 every three months
+                    type: object
+                    fields:
+                      - name: quarterly
+                        label: Amount every three months (C$)
+                        type: number
+                      - name: yearly
+                        label: Amount per year (C$)
+                        type: number
+                      - name: text
+                        label: What it does
+                        type: text
+                      - name: featured
+                        label: Highlight this level
+                        type: boolean
+                  - name: two-fifty
+                    label: 3. C$250 every three months
+                    type: object
+                    fields:
+                      - name: quarterly
+                        label: Amount every three months (C$)
+                        type: number
+                      - name: yearly
+                        label: Amount per year (C$)
+                        type: number
+                      - name: text
+                        label: What it does
+                        type: text
+                      - name: featured
+                        label: Highlight this level
+                        type: boolean
+              - name: featuredLabel
+                label: Label on the highlighted level
+                type: string
+          - name: form
+            label: Donation form section
+            type: object
+            description: The Zeffy form and the progress bar themselves are set up in Zeffy.
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                description: Put *single asterisks* around a word or two to show them in the accent colour.
+              - name: text
+                label: Paragraphs
+                type: text
+                description: One box per paragraph. Put **double asterisks** around words to make them bold, and write [the words](/page/) to make a link.
+                list: true
+              - name: linkLabel
+                label: Link under the form
+                type: string
+                description: Opens the form on Zeffy’s website.
+          - name: promo
+            label: Campaign banner on other pages
+            type: object
+            description: Shown on the home page and the Street Business School page, linking to the campaign page.
+            fields:
+              - name: eyebrow
+                label: Small label
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: link
+                label: Button text
+                type: string
+              - name: short
+                label: One-line link
+                type: string
+                description: Shown on the Street Business School cards on the Donate and How You Can Help pages.
   - name: giving
     label: Gift levels and Donate page
     type: file

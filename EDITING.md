@@ -44,6 +44,7 @@ get this by email). The old version stays online until then.
 | The board members, their photos and bios | `src/content/pages/who-we-are/board-of-directors.md` |
 | An old web address that should send visitors to a new page | `vercel.json` → `"redirects"` (see "Redirect an old address") |
 | The How You Can Help page (program needs, general support, legacy gifts, volunteering) | `src/content/settings/help.json` (the program buttons use each program's `zeffyUrl`) |
+| The 100 Good Persons campaign page (text, quarterly levels, photo) and its banner on the home, Street Business School, Donate and How You Can Help pages | `src/content/settings/campaign.json` (the Zeffy form and thermometer embed are in `src/pages/100-good-persons.astro`) |
 | The menu, contact emails, phone, address, Facebook link | `src/content/settings/site.json` |
 | The charity registration number | `site.json` → `"charity"` |
 | The footer text and tax-receipt sentence | `site.json` → `"footer"` |

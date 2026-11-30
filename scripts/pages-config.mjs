@@ -469,6 +469,76 @@ function helpEntry() {
   };
 }
 
+function campaignEntry() {
+  const path = 'src/content/settings/campaign.json';
+  const { data } = readEntry(path);
+  const paragraphs = (name, label = 'Paragraphs') => f.list(f.text(name, label, `One box per paragraph. ${MARKUP}`));
+  return {
+    name: 'page-100-good-persons',
+    label: '100 Good Persons campaign',
+    type: 'file',
+    path,
+    format: 'json',
+    operations: noDelete,
+    fields: [
+      f.string('title', 'Page title', 'Shown in the browser tab and in search results.'),
+      f.text('description', 'Search results summary', 'One or two sentences that Google shows under the page title.'),
+      f.string('eyebrow', 'Small label above the heading'),
+      f.string('heading', 'Big heading', HEADING),
+      paragraphs('intro', 'Introduction'),
+      f.text('tagline', 'Tagline', 'Shown under the introduction.'),
+      f.string('button', 'Button text', 'The button at the top scrolls down to the donation form.'),
+      f.object(
+        'image',
+        'Photo',
+        [
+          f.image('image', 'Photo', 'burundi'),
+          f.string('alt', 'Photo description', 'Describe the photo for people who can’t see it.'),
+          f.string('caption', 'Caption', 'Optional. Shown under the photo.'),
+        ],
+        'Also used in the campaign banner on the home page and the Street Business School page.',
+      ),
+      linkField('programLink', 'Link to the program page'),
+      f.object('levels', 'Quarterly gift levels', [
+        f.string('heading', 'Heading', HEADING),
+        f.text('text', 'Line under the heading', 'Optional.'),
+        f.object(
+          'items',
+          'Levels',
+          Object.entries(data.levels.items).map(([key, item], i) =>
+            f.object(key, `${i + 1}. C$${item.quarterly} every three months`, [
+              f.number('quarterly', 'Amount every three months (C$)'),
+              f.number('yearly', 'Amount per year (C$)'),
+              f.text('text', 'What it does'),
+              f.boolean('featured', 'Highlight this level'),
+            ]),
+          ),
+          'Three levels, in this order. Donors choose their amount on the Zeffy form, so keep these in line with the form. To add or remove a level, ask the website developer.',
+        ),
+        f.string('featuredLabel', 'Label on the highlighted level'),
+      ]),
+      f.object(
+        'form',
+        'Donation form section',
+        [f.string('heading', 'Heading', HEADING), paragraphs('text'), f.string('linkLabel', 'Link under the form', 'Opens the form on Zeffy’s website.')],
+        'The Zeffy form and the progress bar themselves are set up in Zeffy.',
+      ),
+      f.object(
+        'promo',
+        'Campaign banner on other pages',
+        [
+          f.string('eyebrow', 'Small label'),
+          f.string('title', 'Title'),
+          f.text('text', 'Text'),
+          f.string('link', 'Button text'),
+          f.string('short', 'One-line link', 'Shown on the Street Business School cards on the Donate and How You Can Help pages.'),
+        ],
+        'Shown on the home page and the Street Business School page, linking to the campaign page.',
+      ),
+    ],
+  };
+}
+
 function homeEntry() {
   const path = 'src/content/settings/home.json';
   const { data } = readEntry(path);
@@ -678,7 +748,7 @@ function buildConfig() {
       stories,
       { name: 'programs', label: 'Programs', type: 'group', items: projects.map(programEntry) },
       homeEntry(),
-      { name: 'about', label: 'About pages', type: 'group', items: [...pageFiles.map(pageEntry), helpEntry()] },
+      { name: 'about', label: 'About pages', type: 'group', items: [...pageFiles.map(pageEntry), helpEntry(), campaignEntry()] },
       givingEntry(),
       siteEntry(),
     ],

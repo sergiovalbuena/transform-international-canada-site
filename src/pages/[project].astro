@@ -18,7 +18,8 @@ import GivingCards from '../components/ui/GivingCards.astro';
 import StoryCard from '../components/ui/StoryCard.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
-import { emphasize, getProjects, getPublishedLevels, getStories } from '../lib/content';
+import CampaignPromo from '../components/ui/CampaignPromo.astro';
+import { emphasize, getCampaign, getProjects, getPublishedLevels, getStories } from '../lib/content';
 import { heroPreload } from '../lib/hero';
 
 export async function getStaticPaths() {
@@ -36,6 +37,8 @@ const hasJourney = Boolean(project.body?.trim());
 const related = (await getStories()).filter((s) => s.data.project?.id === project.id).slice(0, 3);
 const preload = await heroPreload(p.image);
 const hasGifts = (await getPublishedLevels('program', project.id)).length > 0;
+/** The program the 100 Good Persons campaign supports shows its banner. */
+const campaignHere = (await getCampaign()).program.id === project.id;
 ---
 
 <BaseLayout
@@ -162,6 +165,14 @@ const hasGifts = (await getPublishedLevels('program', project.id)).length > 0;
                   {p.gifts.note}
                 </p>
               )}
+            </div>
+          </section>
+        )}
+
+        {campaignHere && (
+          <section class="section band-cream campaign-section" aria-label="100 Good Persons campaign">
+            <div class="container-site" data-reveal>
+              <CampaignPromo />
             </div>
           </section>
         )}
@@ -589,5 +600,9 @@ const hasGifts = (await getPublishedLevels('program', project.id)).length > 0;
     .person {
       grid-template-columns: 20rem 1fr;
     }
+  }
+  /* The campaign banner sits right under the gift cards on the same band. */
+  .gifts-section + .campaign-section {
+    padding-top: 0;
   }
 </style>

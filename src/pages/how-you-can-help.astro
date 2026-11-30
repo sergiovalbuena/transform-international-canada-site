@@ -8,11 +8,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Icon from '../components/ui/Icon.astro';
 import Tag from '../components/ui/Tag.astro';
-import { emphasize, getGiving, getHelp, getSite, plain, projectHref, rich } from '../lib/content';
+import CampaignPromo from '../components/ui/CampaignPromo.astro';
+import { emphasize, getCampaign, getGiving, getHelp, getSite, plain, projectHref, rich } from '../lib/content';
 
 const help = await getHelp();
 const giving = await getGiving();
 const site = await getSite();
+const campaignProgram = (await getCampaign()).program.id;
 
 const programs = await Promise.all(
   help.needs.programs.map(async (item) => {
@@ -99,6 +101,7 @@ const legacyMail = `mailto:${site.contact.legacy}?subject=Legacy%20gift`;
                       {help.needs.generalNote && <p class="help-small">{help.needs.generalNote}</p>}
                     </>
                   )}
+                  {item.project.id === campaignProgram && <CampaignPromo variant="line" />}
                   <a href={projectHref(item.project.id)} class="link-arrow">
                     About {p.shortTitle}
                     <Icon name="arrow" size={20} />

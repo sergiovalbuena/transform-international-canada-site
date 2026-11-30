@@ -1,0 +1,63 @@
+{
+  "title": "100 Good Persons",
+  "description": "Commit C$125 every three months and join 99 other supporters funding a full year of Street Business School training for 120 women in Gitega, Burundi.",
+  "eyebrow": "Street Business School · Burundi",
+  "heading": "Become one of our *100 Good Persons*",
+  "intro": [
+    "Commit C$125 every three months and join 99 other supporters in funding a full year of Street Business School training for 120 women in Gitega, Burundi.",
+    "Your annual commitment of C$500 can provide one woman with complete business training, coaching and practical support, with the remaining amount helping cover shared program costs."
+  ],
+  "tagline": "100 people. Four gifts a year. 120 women equipped to build stronger livelihoods.",
+  "button": "Join the 100 Good Persons",
+  "program": "thars",
+  "image": {
+    "image": "photos/burundi/graduation-celebration-2026.jpg",
+    "alt": "Women in bright dresses dance and clap at their Street Business School graduation in Gitega, Burundi.",
+    "position": "70% 50%",
+    "caption": "Street Business School graduation day in Gitega"
+  },
+  "programLink": {
+    "label": "About Street Business School, Burundi",
+    "href": "/thars/"
+  },
+  "levels": {
+    "heading": "Choose your *quarterly gift*",
+    "text": "Every level makes a difference. Choose your amount on the form below.",
+    "items": {
+      "fifty": {
+        "quarterly": 50,
+        "yearly": 200,
+        "text": "Nearly half the cost of training one woman.",
+        "featured": false
+      },
+      "one-twenty-five": {
+        "quarterly": 125,
+        "yearly": 500,
+        "text": "Complete business training, coaching and practical support for one woman, plus a share of program costs.",
+        "featured": true
+      },
+      "two-fifty": {
+        "quarterly": 250,
+        "yearly": 1000,
+        "text": "Training for about two women.",
+        "featured": false
+      }
+    },
+    "featuredLabel": "The 100 Good Persons level"
+  },
+  "form": {
+    "heading": "Join the *100*",
+    "text": [
+      "Use the secure form to set up your gift every three months. Donations of more than $25 receive an official Canadian tax receipt.",
+      "The form is run by Zeffy, a donation platform that is free for charities, so 100% of your gift goes to the work."
+    ],
+    "linkLabel": "Trouble with the form? Open it on Zeffy’s website"
+  },
+  "promo": {
+    "eyebrow": "New campaign",
+    "title": "Become one of our 100 Good Persons",
+    "text": "C$125 every three months. 100 supporters. A full year of Street Business School training for 120 women in Gitega, Burundi.",
+    "link": "Join the 100 Good Persons",
+    "short": "Or give C$125 every three months as one of our 100 Good Persons"
+  }
+}
