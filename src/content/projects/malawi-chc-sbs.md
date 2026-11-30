@@ -20,7 +20,7 @@ sections:
     heading: Two incredible programs, *one innovative combination*
     body:
       - Learning about an earlier Rotary partnership, TIC recognized the power of Community Health Clubs (CHC), a grassroots behaviour change program developed by Africa Ahead, to catalyze sustained changes in social norms.
-      - Building on experience with Community Health Clubs (Malawi) and Street Business School (SBS) training (Burundi), TIC, along with Transform International (TI), is piloting an innovative combination of these two incredible programs, through a scale-up program in Rumphi District, Malawi. Both the district government and the national government's Gender and Community Empowerment lead are highly supportive of the program and are partnering with us on this initiative.
+      - Building on experience with Community Health Clubs (Malawi) and Street Business School (SBS) training (Burundi), TIC, along with Transform International (TI), is piloting an innovative combination of these two incredible programs, through a scale-up program in Rumphi District, Malawi. Both the district government and the national government's Ministry of Gender, Community Development and Social Welfare are highly supportive of the program and are partnering with us on this initiative.
     image:
       image: photos/malawi/community-training-session.jpg
       alt: Community members sit at desks and listen as a facilitator speaks at the front of a classroom.

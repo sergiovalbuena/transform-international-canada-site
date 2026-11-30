@@ -5,7 +5,7 @@ headline: Building Sustainable Healthcare Systems in Malawi
 order: 3
 country: malawi
 place: Rumphi and Likoma Districts, Malawi
-partner: DAMRA, Rural Development Partners, DTTC and district governments
+partner: DAMRA, Rural Development Partners and district governments
 accent: malawi
 status: full
 summary: By bringing sustainable WASH systems to healthcare facilities, STREAMS is helping build stronger health systems from the ground up.
