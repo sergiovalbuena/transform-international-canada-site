@@ -1,19 +1,19 @@
 {
+  "program": "thars",
   "title": "100 Good Persons",
-  "description": "Commit C$125 every three months and join 99 other supporters funding a full year of Street Business School training for 120 women in Gitega, Burundi.",
+  "description": "Commit C$100 every three months and join 99 other supporters funding a full year of Street Business School training for 120 women in Gitega, Burundi.",
   "eyebrow": "Street Business School · Burundi",
   "heading": "Become one of our *100 Good Persons*",
   "intro": [
-    "Commit C$125 every three months and join 99 other supporters in funding a full year of Street Business School training for 120 women in Gitega, Burundi.",
-    "Your annual commitment of C$500 can provide one woman with complete business training, coaching and practical support, with the remaining amount helping cover shared program costs."
+    "Commit C$100 every three months and join 99 other supporters in funding a full year of Street Business School training for 120 women in Gitega, Burundi.",
+    "Your annual commitment of C$400 can provide one woman with complete business training, coaching and practical support, with the remaining amount helping cover shared program costs."
   ],
   "tagline": "100 people. Four gifts a year. 120 women equipped to build stronger livelihoods.",
   "button": "Join the 100 Good Persons",
-  "program": "thars",
   "image": {
+    "position": "70% 50%",
     "image": "photos/burundi/graduation-celebration-2026.jpg",
     "alt": "Women in bright dresses dance and clap at their Street Business School graduation in Gitega, Burundi.",
-    "position": "70% 50%",
     "caption": "Street Business School graduation day in Gitega"
   },
   "programLink": {
@@ -26,8 +26,8 @@
     "items": {
       "fifty": {
         "quarterly": 50,
-        "yearly": 200,
-        "text": "Nearly half the cost of training one woman.",
+        "yearly": 250,
+        "text": "Half the cost of training one woman.",
         "featured": false
       },
       "one-twenty-five": {
